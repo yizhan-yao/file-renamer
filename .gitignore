@@ -1,0 +1,10 @@
+# 虚拟环境
+venv/
+
+# Python 编译文件
+__pycache__/
+*.pyc
+
+# 日志文件
+*.log
+
