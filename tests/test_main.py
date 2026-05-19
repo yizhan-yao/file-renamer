@@ -40,3 +40,18 @@ def test_rename_files():
         assert len(results) == 2
         assert os.path.exists(os.path.join(tmpdir, "vacation_001.jpg"))
         assert os.path.exists(os.path.join(tmpdir, "vacation_002.jpg"))
+
+def test_list_files_directory_not_found():
+    """测试：目录不存在时抛出 FileNotFoundError"""
+    import pytest
+    with pytest.raises(FileNotFoundError):
+        list_files("/不存在的目录/abc")
+
+
+def test_list_files_not_a_directory():
+    """测试：路径不是目录时抛出 ValueError"""
+    import pytest
+    import tempfile
+    with tempfile.NamedTemporaryFile() as f:
+        with pytest.raises(ValueError):
+            list_files(f.name)
